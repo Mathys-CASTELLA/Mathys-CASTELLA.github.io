@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr" data-style="classique" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,7 +25,7 @@
   --ink:         #0a0d1a;
   --tag-bg:      #eef1fb;
   --tag-text:    #2a52be;
-  --warn:        #e05c2a;0.
+  --warn:        #e05c2a;
   --transition:  0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
  
@@ -999,8 +999,29 @@ footer {
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--accent-mid); border-radius: 99px; }
 </style>
+<link rel="stylesheet" href="themes.css">
+<script src="theme.js"></script>
 </head>
 <body>
+<div class="aero-bubbles" aria-hidden="true">
+  <span class="aero-b b1"></span>
+  <span class="aero-b b2"></span>
+  <span class="aero-b b3"></span>
+  <span class="aero-b b4"></span>
+  <span class="aero-b b5"></span>
+  <span class="aero-b b6"></span>
+  <span class="aero-b b7"></span>
+  <span class="aero-b b8"></span>
+  <span class="aero-b b9"></span>
+  <span class="aero-b b10"></span>
+</div>
+<div class="aero-bubbles aero-bubbles-fg" aria-hidden="true">
+  <span class="aero-b b11"></span>
+  <span class="aero-b b12"></span>
+  <span class="aero-b b13"></span>
+  <span class="aero-b b14"></span>
+  <span class="aero-b b15"></span>
+</div>
  
 <!-- ── NAVBAR ── -->
 <nav>
@@ -1020,9 +1041,10 @@ footer {
       <button class="theme-btn" id="langToggle" aria-label="Changer de langue" style="font-size:13px; font-family:'DM Mono',monospace; width:auto; padding: 0 12px; letter-spacing:1px;">
         FR
       </button>
-      <button class="theme-btn" id="themeToggle" aria-label="Changer de thème">
-        <span class="icon-moon">🌙</span>
-        <span class="icon-sun">☀️</span>
+      <button type="button" class="prefs-nav-btn" id="prefsBtn" aria-label="Personnaliser le thème et l'apparence">
+        <span class="prefs-nav-dot" aria-hidden="true"></span>
+        <span aria-hidden="true">🎨</span>
+        <span class="prefs-nav-label" id="prefs-nav-label">Apparence</span>
       </button>
     </div>
   </div>
@@ -1041,6 +1063,7 @@ footer {
         </h1>
         <p class="hero-sub" id="hero-sub">
           Étudiant à l'IUT de Blagnac en dernière année de BUT réseaux et télécommunications option cybersécurité. J'ai pour projet de trouver une alternance en tant que pentester afin de finaliser mes études dans un master réseaux et télécommunications parcours Sécurité des systèmes d'information et des réseaux (SSIR).
+        </p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary" id="btn-contact">Me contacter →</a>
           <a href="#projects" class="btn btn-outline" id="btn-projects">Voir les projets</a>
@@ -1765,7 +1788,7 @@ footer {
           <label class="form-label">Message</label>
           <textarea class="form-textarea" id="f-msg" data-placeholder-fr="Votre proposition d'alternance..." data-placeholder-en="Your apprenticeship proposal..." placeholder="Votre proposition d'alternance..."></textarea>
         </div>
-        <button class="form-submit" id="form-btn" id="submitBtn" onclick="sendForm(this)">Envoyer →</button>
+        <button class="form-submit" id="form-btn" onclick="sendForm(this)">Envoyer →</button>
       </div>
     </div>
   </div>
@@ -1783,18 +1806,16 @@ footer {
   </div>
 </footer>
  
+<dialog id="dlg-prefs" aria-labelledby="prefs-title">
+  <div class="prefs-head">
+    <h3 id="prefs-title">🎨 Apparence</h3>
+    <button type="button" class="prefs-btn-ghost" id="prefs-close">Fermer</button>
+  </div>
+  <div id="prefs-body"></div>
+</dialog>
+
+<script src="prefs-ui.js"></script>
 <script>
-/* ── THEME TOGGLE ── */
-const html = document.documentElement;
-const btn  = document.getElementById('themeToggle');
-const saved = localStorage.getItem('theme');
-if (saved) html.setAttribute('data-theme', saved);
- 
-btn.addEventListener('click', () => {
-  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  html.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-});
  
 /* ── SCROLL REVEAL ── */
 const reveals = document.querySelectorAll('.reveal');
